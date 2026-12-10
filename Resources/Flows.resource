@@ -1,8 +1,11 @@
 *** Settings ***
 Documentation       Steps that cross pages. Here: prepare customer data and register a brand-new customer.
 
+Resource            ../Resources/BillPay.resource
 Resource            ../Resources/Common.resource
+Resource            ../Resources/HomeAndLogin.resource
 Resource            ../Resources/Register.resource
+
 
 
 *** Keywords ***
@@ -91,3 +94,19 @@ Compare Before And After Bill Payment Amounts
     ${After_From_Balance_Number}=    Remove String And Convert To The Number    ${After_From_Balance}    $    ,
     ${Expected_After_From_Balance}=    Evaluate    ${Before_From_Balance_Number} - ${Amount}
     Should Be Equal As Numbers    ${After_From_Balance_Number}    ${Expected_After_From_Balance}
+
+Register And Login With New Credentials
+    [Documentation]    Register a new customer, Log Out and Use same credentials to Login.
+    [Arguments]    ${ROW_ID}
+    ${username}    ${password}=    Register New Customer From Excel    ${ROW_ID}
+    Log Out
+    Log In As    ${username}    ${password}
+
+Pay Bills To Anyone
+    [Documentation]    Fills Payee Information and Pay the Bills.
+    [Arguments]    ${Payee_Account}    ${Confirm_Payee_Account}    ${Payee_Amount}    ${Primary_Account}
+    Click On Bill Pay Link
+    Enter Payee Information
+    Enter Payee Account, Payee Amount And From Account    ${Payee_Account}    ${Confirm_Payee_Account}    ${Payee_Amount}    ${Primary_Account}
+    Send Payment
+    Bill Payment Completion    ${Payee_Amount}    ${Primary_Account}

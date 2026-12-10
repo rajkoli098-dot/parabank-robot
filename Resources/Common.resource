@@ -8,6 +8,7 @@ Variables            ../Config/settings.py
 Library             SeleniumLibrary    ${TIMEOUT}
 Library             ../Libraries/excel_utils.py
 Library             FakerLibrary    locale=en_US
+Library             RequestsLibrary
 
 
 
@@ -26,3 +27,8 @@ Start From Logged Out Home Page
     [Documentation]    Forgets any login and returns to the home page. Used before every test.
     Delete All Cookies
     Go To    ${URL}
+
+
+Get The Response
+    Create Session    OrderResponse    https://example.com    ${headres}    
+    ${response}=    GET On Session    OrderResponse    /

@@ -7,6 +7,7 @@ Resource            ../Resources/Common.resource
 Resource            ../Resources/HomeAndLogin.resource
 Resource            ../Resources/Register.resource
 Resource            ../Resources/Flows.resource
+Resource            ../Resources/FindTransactions.resource
 Resource            ../Resources/OpenNewAccount.resource
 Resource            ../Resources/TransferFunds.resource
 
@@ -19,8 +20,8 @@ Test Tags           e2eAccounts
 
 *** Variables ***
 ${ROW_ID}                       3
-${AMOUNT}                       50.05
-${PAYEE_AMOUNT}                 14.29
+${AMOUNT}                       100
+${PAYEE_AMOUNT}                 100
 ${PAYEE_ACCOUNT}                46457
 ${CONFIRM_PAYEE_ACCOUNT}        46457
 
@@ -69,3 +70,18 @@ Negative Scenario Bill Pay With Empty Field And Mismatch Accoun Number
     Fill Mismatch Account And Confirm Account    ${PAYEE_ACCOUNT}    00000
     Send Payment
     Error Recieved For Each Field
+
+
+Find Transactions by amount and Validate Date, Amount
+    [Documentation]    By Amount, user can Find all the Transactions and Validate Date, Amount.
+    [Tags]    FindTransactions
+    Register And Login With New Credentials    ${ROW_ID}
+    New Savings Account Creation Using Primary Account
+    @{Accounts}=    Accounts Overview Should List Accounts    2
+    ${Primary_Account}=    Set Variable    ${Accounts}[0]
+    Pay Bills To Anyone    ${Payee_Account}    ${Confirm_Payee_Account}    ${Payee_Amount}    ${Primary_Account}
+    Click On Find Transactions Link
+    Select An Account    ${Primary_Account}
+    @{Transactions}=    Find Transactions By Amount    ${Amount}
+    @{Transactions_Details}=    Get All Transaction Details    ${Transactions}
+    Transaction Information And Validation    ${Transactions_Details}    ${Amount}
