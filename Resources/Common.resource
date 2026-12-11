@@ -29,6 +29,3 @@ Start From Logged Out Home Page
     Go To    ${URL}
 
 
-Get The Response
-    Create Session    OrderResponse    https://example.com    ${headres}    
-    ${response}=    GET On Session    OrderResponse    /

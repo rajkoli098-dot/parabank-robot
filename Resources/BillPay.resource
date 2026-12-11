@@ -115,13 +115,3 @@ Error Recieved For Each Field
     END
     Log    ${All_Errors}
 
-
-Example
-    Wait Until Keyword Succeeds
-    Should Contain
-    Get Length
-    Length Should Be
-    Run Keyword And Return Status
-    Run Keyword And Ignore Error
-    Generate Random String
-    Get Current Date
